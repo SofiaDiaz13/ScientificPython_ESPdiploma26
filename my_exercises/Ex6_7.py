@@ -17,7 +17,6 @@ print(modex.ex3())
 
 #insertar valores a,b siendo i imaginario 
 #almacenar a y b, despues hacer casos para las operaciones posibles con numeros complejos
-
 class complexx:
     def __init__(self,a,b):
         self.a=a
@@ -50,4 +49,49 @@ class complexx:
         return "{0}+{1}i".format(self.a, self.b)
 
    
+# %% 
+#Exercise 3: Create a wrapper class for around numpy array for operations on matrices. 
+#N = 4
+#matrix1 = MyMatrix(N)         
+#matrix2 = MyMatrix(N)
+#print(matrix1.inverse())*
+#print(matrix1.determinant())
+#print(matrix1.eigenvalues())
+#print(matrix1 + matrix2)*
+#print(matrix1 * matrix2)*
+import numpy as np 
+from numpy.linalg import inv
+
+class MyMatrix:
+  def __init__(self,N):
+   self.data = np.random.randint(100,size=(N,N))
+  
+  def __str__(self):
+    return "{}".format(self.data)
+ 
+  def __add__(self, other):
+    return self.data + other.data
+
+  def __mul__(self, other):
+    return self.data*other.data
+
+  def inverse(self):
+    return np.linalg.inv(self.data)
+
+  def determinant(self):
+    return np.linalg.det(self.data)
+
+  def eigenvalues(self):
+    return np.linalg.eigvals(self.data)
+
+
+N = 4
+matrix1 = MyMatrix(N)         
+matrix2 = MyMatrix(N)
+print(matrix1.inverse())
+print(matrix1.determinant())
+print(matrix1.eigenvalues())
+print(matrix1 + matrix2)
+print(matrix1 * matrix2)
+
 # %%
