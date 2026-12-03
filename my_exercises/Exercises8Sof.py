@@ -33,7 +33,7 @@ df.to_csv('newexample.cvs')
 # Make a plot with himstograms for every course in the example file.
 df.hist()
 #plt.show()
-#%%
+
 import pandas as pd
 #Exercise 2: 
 #Remove the row with the index 3
@@ -53,9 +53,32 @@ df2= df2.sort_values(by='Price', ascending=False)
 print(df2)
 print('Mean: ', l_mean,'Median: ', l_med)
 print(df3)
+#%%
+#Exercise 3: 
+import numpy as np 
+import pandas as pd
+#Create a random matriz with NUMPY
+m1=np.random.randint(1,100,size=(5,5))
 
-#Exercise 3:  
-#Create a random matriz with numpy
-m1=np.random.int()
+#save file 
+# fmt='%d' 
+np.savetxt('m1.txt',m1, fmt='%d')
+m2=np.loadtxt('m1.txt')
+n_mean=np.mean(m2)
+n_med=np.median(m2)
+n_max=np.max(m2)
+n_sum=np.sum(m2)
+print(m2)
+print(n_max,n_mean,n_sum,n_min)
 
-# %%
+#Now with PANDAS :)
+
+mp=pd.read_csv('m1.txt',sep=r'\s+',header=None)
+s=mp.stack() #al values together
+print (s)
+p_max=s.max()
+p_mean=s.mean()
+p_sum=s.sum()
+p_min=s.min()
+print(p_max,p_mean,p_sum,p_min)
+
